@@ -1,0 +1,27 @@
+# Every hour: collects new and changed reports from lowside.io. It needs no keys: the reports are already public.
+name: Update reports
+
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        run: node update.mjs
+      - name: Save
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git -c user.name="Lowside Intelligence" -c user.email="343152774+Lowside-Intelligence@users.noreply.github.com" commit -q -m "Reports from lowside.io (automatic)"
+          git push -q
