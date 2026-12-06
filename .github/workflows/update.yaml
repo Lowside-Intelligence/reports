@@ -1,9 +1,9 @@
-# Every hour: collects new and changed reports from lowside.io. It needs no keys: the reports are already public.
+# Every 15 minutes (GitHub often delays or skips scheduled runs; public repositories run Actions free): collects new and changed reports from lowside.io. It needs no keys: the reports are already public.
 name: Update reports
 
 on:
   schedule:
-    - cron: '47 * * * *'
+    - cron: '2,17,32,47 * * * *'
   workflow_dispatch:
 
 permissions:
